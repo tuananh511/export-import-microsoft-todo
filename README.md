@@ -3,7 +3,6 @@
 
 ![Release](https://img.shields.io/github/v/release/tuananh511/export-import-microsoft-todo?include_prereleases)
 ![License](https://img.shields.io/github/license/tuananh511/export-import-microsoft-todo)
-![Build](https://img.shields.io/badge/build-passing-brightgreen)
 
 ## Overview
 Hai script Python độc lập giúp bạn sao lưu (export) và khôi phục (import) dữ liệu Microsoft To Do — bao gồm list, task, ghi chú, hạn, nhắc nhở và checklist con — thông qua Microsoft Graph API. Không cần tự đăng ký app trên Azure, không lưu secret hay token nào trên máy.
@@ -19,8 +18,10 @@ Hai script Python độc lập giúp bạn sao lưu (export) và khôi phục (i
 ```
 git clone https://github.com/tuananh511/export-import-microsoft-todo.git
 cd export-import-microsoft-todo
-pip install msal requests
+pip install -r requirements.txt
 ```
+
+`requirements.txt` gồm `msal`, `requests` (dùng cho mọi script) và `PySide6` (chỉ `todo_gui.py` cần). Nếu chỉ dùng hai script dòng lệnh, cài `pip install msal requests` là đủ.
 
 ## Usage
 **Export (backup):**
@@ -54,7 +55,11 @@ MIT
 Không muốn gõ lệnh? Dùng bản có giao diện bấm-chạy:
 
 - **Tải bản .exe:** vào [Releases](https://github.com/tuananh511/export-import-microsoft-todo/releases), tải `TodoBackup.exe` rồi bấm đúp để chạy. Nếu Windows SmartScreen cảnh báo, chọn *More info → Run anyway* (file chưa được ký số).
-- **Hoặc chạy từ source:**
+- **Hoặc chạy từ source** (sau khi cài theo mục [Installation](#installation)):
+  ```
+  python todo_gui.py
+  ```
+  Nếu dùng `uv` thì không cần cài trước:
   ```
   uv run --with msal --with requests --with pyside6 todo_gui.py
   ```
